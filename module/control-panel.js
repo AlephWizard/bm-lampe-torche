@@ -7,6 +7,7 @@ const TOKEN_BUTTON_SETTING = "tokenButton";
 const LIGHT_ICON_SETTING = "lightIcon";
 const DEFAULT_LIGHT_MODEL_SETTING = "defaultLightModel";
 const MAX_LIGHT_RADIUS_SETTING = "maxLightRadius";
+const BaseFormApplication = globalThis.foundry?.appv1?.api?.FormApplication ?? globalThis.FormApplication;
 
 export const DEFAULT_LIGHT_MODELS = {
   torchLight: {
@@ -50,7 +51,7 @@ Hooks.once("init", async function () {
     ui.notifications.info(game.i18n.localize("agnostic-light.notifications.resetDone"));
   }
 
-  class BmLampeTorcheResetNow extends FormApplication {
+  class BmLampeTorcheResetNow extends (BaseFormApplication ?? class {}) {
     async render(force, options) {
       await resetTorchPresets();
       return this;
