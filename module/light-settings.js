@@ -19,6 +19,8 @@ export class ControlPanelLight extends HandlebarsApplicationMixin(ApplicationV2)
   static get DEFAULT_OPTIONS() {
     return foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
       id: `${MODULE_ID}-control-panel-light`,
+      // bm-dialog: the window shell of the Bloodman system (dark background, header, Oswald).
+      classes: ["bm-dialog", "bm-lampe-torche-panel"],
       window: {
         resizable: true,
         autoResize: false

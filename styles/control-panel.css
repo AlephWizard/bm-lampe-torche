@@ -1,150 +1,149 @@
-#bm-lampe-torche-control-panel-light .window-content,
+/* Torch control panel, in the Bloodman look. The window shell (dark background, header, Oswald)
+   comes from the system's bm-dialog class; this file styles the form inside. */
+
+#bm-lampe-torche-control-panel-light {
+  min-width: 380px;
+}
+
 #bm-lampe-torche-control-panel-light .bm-lampe-torche-panel-content {
-  overflow: auto;
+  padding: 0;
 }
 
 .al-form {
   display: grid;
   gap: 10px;
-  padding: 10px;
-  width: 100%;
-}
-
-.al-form-note {
-  margin: -4px 0 2px;
-  font-size: 12px;
-  opacity: 0.85;
+  margin: 0;
+  font-family: var(--bm-ds-font, "Oswald", sans-serif);
+  color: var(--bm-ds-text, #ececec);
 }
 
 .al-form-group {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 140px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
-  width: 100%;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--bm-ds-border, #393d43);
+  border-radius: var(--bm-ds-radius, 6px);
+  background: var(--bm-ds-panel, #101317);
 }
 
 .al-form-group > label {
   margin: 0;
-  line-height: 1.2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bm-ds-label, #bfc5cc);
 }
 
-.al-form-group input[type="color"],
-.al-form-group input[type="number"],
-.al-form-group select,
-.al-form-group .al-range-group {
+.al-form select {
   width: 100%;
-  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--bm-ds-radius, 6px);
+  background: var(--bm-ds-field, #242527);
+  color: var(--bm-ds-text, #ececec);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.al-form select:focus-visible {
+  outline: 1px solid var(--bm-ds-red-soft, #d24a42);
+  outline-offset: 0;
 }
 
 .al-form-group input[type="color"] {
-  max-width: 56px;
+  width: 56px;
+  height: 26px;
   padding: 2px;
+  border: 1px solid var(--bm-ds-border, #393d43);
+  border-radius: 4px;
+  background: var(--bm-ds-field, #242527);
 }
 
 .al-range-group {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 42px;
+  display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  min-width: 0;
 }
 
 .al-range-group input[type="range"] {
-  width: 100%;
+  flex: 1 1 auto;
   min-width: 0;
-}
-
-.al-radius-stack {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-}
-
-.al-range-row {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.al-range-label {
-  white-space: nowrap;
-  font-size: 12px;
-  opacity: 0.9;
+  accent-color: var(--bm-ds-red, #b32229);
 }
 
 .al-range-group span {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  flex: none;
+  min-width: 40px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bm-ds-field, #242527);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
 }
 
-.al-input-group {
-  display: grid;
-  grid-template-columns: auto 74px auto 74px;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.al-input-group span {
-  white-space: nowrap;
-}
-
-.al-input-group input[type="number"] {
-  width: 74px;
-  min-width: 0;
-}
-
-.al-submit-button {
-  width: 100%;
+.al-form-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--bm-ds-muted, #a0a3a9);
 }
 
 .al-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  justify-content: flex-end;
   gap: 8px;
   margin-top: 4px;
 }
 
-.al-cancel-button {
-  width: 100%;
+.al-actions button {
+  flex: 0 0 auto;
+  min-width: 110px;
+  height: 30px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--bm-ds-border, #393d43);
+  border-radius: var(--bm-ds-radius, 6px);
+  background: var(--bm-ds-field, #242527);
+  color: var(--bm-ds-text, #ececec);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
-.al-form button:focus-visible,
-.al-form input:focus-visible,
-.al-form select:focus-visible {
-  outline: 2px solid var(--color-warm-2);
-  outline-offset: 1px;
+.al-actions .al-submit-button {
+  border-color: var(--bm-ds-red, #b32229);
+  background: var(--bm-ds-red, #b32229);
+  color: #fff;
 }
 
+.al-actions button:hover {
+  filter: brightness(1.15);
+}
+
+/* Short flash of the window after a save. */
 .flash-save {
-  animation: flash-frame 500ms ease-in-out;
+  animation: flash-frame 0.3s ease-out;
 }
 
 @keyframes flash-frame {
-  0% { box-shadow: 0 0 0 0 #fff; }
-  50% { box-shadow: 0 0 8px 4px #fff; }
+  0% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 10px 3px rgba(179, 34, 41, 0.75); }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 @media (max-width: 560px) {
-  .al-actions {
-    grid-template-columns: 1fr;
-  }
-
   .al-form-group {
     grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  .al-input-group {
-    grid-template-columns: 1fr 90px;
-  }
-
-  .al-range-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 6px;
   }
 }
