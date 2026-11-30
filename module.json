@@ -1,10 +1,10 @@
 {
   "id": "bm-lampe-torche",
   "title": "bm-lampe-torche",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "compatibility": {
     "minimum": "14",
-    "verified": "14.360"
+    "verified": "14.371"
   },
   "description": "<p>Module Foundry dedie a la gestion de la torche sur les tokens (allumage/extinction et presets internes), sans panneaux rapides lumiere/vision.</p>",
   "authors": [

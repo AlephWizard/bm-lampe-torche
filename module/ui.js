@@ -66,9 +66,10 @@ function createHudButton(iconClass, displayStyle) {
 }
 
 async function backupTokensLight(token) {
+  // The light of the token is saved each time the lamp is lit from the "off" state, so a light
+  // changed by hand in the meantime is the one restored when the lamp goes out.
   const state = token.document.getFlag(MODULE_ID, "lightIconState") || "off";
   if (state !== "off") return;
-  if (token.document.getFlag(MODULE_ID, "base_light")) return;
 
   const currentLight = token.document.light ?? {};
   const oldLight = {

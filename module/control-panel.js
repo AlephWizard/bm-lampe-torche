@@ -64,7 +64,13 @@ Hooks.once("init", async function () {
     scope: "world",
     config: false,
     type: Object,
-    default: DEFAULT_LIGHT_MODELS
+    default: DEFAULT_LIGHT_MODELS,
+    // Every client (players included) reads the presets the GM has just saved.
+    onChange: value => {
+      const api = window[GLOBAL_API_KEY];
+      if (!api) return;
+      api.models = clampAllLightModels(sanitizeModels(foundry.utils.duplicate(value || {}), DEFAULT_LIGHT_MODELS, { strict: true }));
+    }
   });
 
   game.settings.register(MODULE_ID, TOKEN_BUTTON_SETTING, {
@@ -133,15 +139,8 @@ Hooks.once("ready", async () => {
   const configuredDefaultModel = String(game.settings.get(MODULE_ID, DEFAULT_LIGHT_MODEL_SETTING) || "").trim();
   const validDefaultModel = resolveValidDefaultLightModel(configuredDefaultModel, fixedLight);
 
-  if (!objectsEqual(savedLight, fixedLight)) {
-    await game.settings.set(MODULE_ID, LIGHT_MODELS_SETTING, fixedLight);
-    ui.notifications.info(game.i18n.localize("agnostic-light.notifications.lightReset"));
-  }
-
-  if (validDefaultModel && validDefaultModel !== configuredDefaultModel) {
-    await game.settings.set(MODULE_ID, DEFAULT_LIGHT_MODEL_SETTING, validDefaultModel);
-  }
-
+  // The API exists before any write, and only the GM writes the world settings: a player
+  // cannot, and a failed write used to leave the lamp buttons without their API.
   window[GLOBAL_API_KEY] = {
     models: fixedLight,
 
@@ -164,17 +163,32 @@ Hooks.once("ready", async () => {
           alpha: normalizedPreset.alpha,
           intensity: normalizedPreset.intensity,
           animation: normalizedPreset.animation
-        }
+        },
+        [`flags.${MODULE_ID}.lightIconState`]: "on"
       });
-      await token.document.setFlag(MODULE_ID, "lightIconState", "on");
     },
 
     async resetLight(token) {
       const oldLight = token.document.getFlag(MODULE_ID, "base_light");
-      await token.document.update({ light: oldLight ?? {} });
-      await token.document.setFlag(MODULE_ID, "lightIconState", "off");
+      await token.document.update({
+        light: oldLight ?? {},
+        [`flags.${MODULE_ID}.lightIconState`]: "off"
+      });
     }
   };
+
+  if (!game.user?.isGM) return;
+  try {
+    if (!objectsEqual(savedLight, fixedLight)) {
+      await game.settings.set(MODULE_ID, LIGHT_MODELS_SETTING, fixedLight);
+      ui.notifications.info(game.i18n.localize("agnostic-light.notifications.lightReset"));
+    }
+    if (validDefaultModel && validDefaultModel !== configuredDefaultModel) {
+      await game.settings.set(MODULE_ID, DEFAULT_LIGHT_MODEL_SETTING, validDefaultModel);
+    }
+  } catch (error) {
+    console.warn(`${MODULE_ID} | presets repair failed`, error);
+  }
 });
 
 function objectsEqual(a, b) {
